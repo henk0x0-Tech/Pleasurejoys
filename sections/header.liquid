@@ -1,0 +1,225 @@
+{% comment %}
+  Header Section for Pleasurejoys - Premium Refined
+  - Layout: Logo Left | Nav Center | Cart Right
+  - Aesthetic: Scandinavian Minimalist, Generous Spacing, "Designed" feel.
+  - Navigation: HARDCODED Wellness-Focused (Shop, Women, Men, Couples, Wellness) strictly avoiding explicit Admin menus.
+{% endcomment %}
+
+<style>
+  /* Local Header CSS for Premium Feel */
+  .pj-header-section {
+    background-color: #ffffff;
+    border-bottom: 1px solid #F0F0F0; /* Very subtle separation */
+    position: relative;
+    z-index: 100;
+  }
+
+  .pj-page-width {
+    max-width: 1400px; /* Slightly wider for premium feel */
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+
+  .pj-header-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* Default Grid */
+    align-items: center;
+    height: 90px; /* Generous fixed height for luxury breathing room */
+  }
+
+  /* 1. BRAND LOGO */
+  .pj-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Left align by default */
+    text-decoration: none;
+    color: #1F2A36;
+  }
+
+  .pj-logo-text {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 20px; 
+    font-weight: 500; /* Medium weight, not bold */
+    text-transform: uppercase;
+    letter-spacing: 0.12em; /* Premium spacing */
+    line-height: 1;
+  }
+
+  /* 2. NAVIGATION (Center) */
+  .pj-nav {
+    display: flex;
+    gap: 48px; /* Wide calm spacing */
+    justify-content: center;
+  }
+
+  .pj-nav-link {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #4A4A4A;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+  }
+
+  .pj-nav-link:hover {
+    color: #1F2A36;
+  }
+
+  /* Subtle underline hover effect */
+  .pj-nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #D6A6A1; /* Brand Accent */
+    transition: width 0.3s ease;
+  }
+
+  .pj-nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* 3. CART (Right) */
+  .pj-header-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .pj-cart-icon {
+    color: #1F2A36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transition: opacity 0.2s;
+  }
+  
+  .pj-cart-icon:hover {
+    opacity: 0.7;
+  }
+  
+  .pj-cart-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2; /* Delicate lines */
+  }
+
+  /* MOBILE OVERRIDES */
+  .pj-mobile-menu-trigger {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #1F2A36;
+  }
+
+  @media screen and (max-width: 900px) {
+    .pj-header-wrapper {
+      height: 70px; /* Slightly more compact on mobile */
+      grid-template-columns: 40px 1fr 40px; /* Menu | Logo | Cart */
+    }
+
+    .pj-nav {
+      display: none; /* Hide Nav on Mobile */
+    }
+
+    .pj-mobile-menu-trigger {
+      display: block;
+    }
+
+    .pj-logo {
+      justify-content: center; /* Center logo on mobile */
+    }
+
+    .pj-logo-text {
+      font-size: 18px; /* Slightly smaller */
+    }
+  }
+</style>
+
+<header class="pj-header-section">
+  <div class="pj-page-width">
+    <div class="pj-header-wrapper">
+      
+      <!-- LEFT: Desktop Logo / Mobile Menu -->
+      <div class="pj-header-left">
+        <!-- Mobile Trigger -->
+        <button class="pj-mobile-menu-trigger" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Desktop Logo Position -->
+        <a href="{{ routes.root_url }}" class="pj-logo mobile-hide">
+          <span class="pj-logo-text">{{ shop.name }}</span>
+        </a>
+      </div>
+
+      <!-- CENTER: Desktop Nav / Mobile Logo -->
+      <div class="pj-header-center">
+        <!-- Desktop Nav -->
+        <nav class="pj-nav" role="navigation">
+           <!-- HARDCODED NAVIGATION for Safety & Discretion -->
+           <a href="/collections/all" class="pj-nav-link">Shop</a>
+           <a href="/collections/for-women" class="pj-nav-link">For Women</a>
+           <a href="/collections/for-men" class="pj-nav-link">For Men</a>
+           <a href="/collections/for-couples" class="pj-nav-link">For Couples</a>
+           <a href="/collections/wellness" class="pj-nav-link">Wellness</a>
+        </nav>
+
+        <!-- Mobile Logo Position -->
+        <a href="{{ routes.root_url }}" class="pj-logo desktop-hide">
+          <span class="pj-logo-text">{{ shop.name }}</span>
+        </a>
+      </div>
+
+      <!-- RIGHT: Cart -->
+      <div class="pj-header-right">
+        <a href="{{ routes.cart_url }}" class="pj-cart-icon" aria-label="Cart">
+           <svg viewBox="0 0 24 24">
+             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+             <line x1="3" y1="6" x2="21" y2="6"></line>
+             <path d="M16 10a4 4 0 0 1-8 0"></path>
+           </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<style>
+/* Utility helpers for grid placement logic */
+@media screen and (min-width: 901px) {
+  .mobile-hide { display: flex !important; }
+  .desktop-hide { display: none !important; }
+  .pj-header-left { display: flex; align-items: center; justify-content: flex-start; }
+  .pj-header-center { display: flex; align-items: center; justify-content: center; }
+}
+
+@media screen and (max-width: 900px) {
+  .mobile-hide { display: none !important; }
+  .desktop-hide { display: flex !important; }
+  .pj-logo-text { letter-spacing: 0.1em; } /* Slightly tighter on mobile */
+}
+</style>
+
+{% schema %}
+{
+  "name": "Header (Premium)",
+  "settings": []
+}
+{% endschema %}

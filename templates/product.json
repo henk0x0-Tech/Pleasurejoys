@@ -1,0 +1,14 @@
+{
+    "sections": {
+        "main": {
+            "type": "product-main"
+        },
+        "details": {
+            "type": "product-details"
+        }
+    },
+    "order": [
+        "main",
+        "details"
+    ]
+}

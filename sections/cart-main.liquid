@@ -1,0 +1,95 @@
+{% comment %}
+  Cart Main Section for Pleasurejoys
+  - Confidence-driven, minimal, no urgency.
+  - Emphasis on privacy and security.
+{% endcomment %}
+
+<!-- Styles loaded from theme.css, scoped to .cart-template -->
+
+<div class="cart-template">
+  <div class="page-width">
+    
+    <div class="cart-header">
+      <h1>Your Cart</h1>
+      <p>Review your items in a private and secure environment.</p>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item">
+              
+              <!-- Image -->
+              <div class="cart-image-wrapper">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 150 | image_tag: class: 'cart-image', loading: 'lazy' }}
+                {% else %}
+                  <div class="cart-image" style="background: #eee;"></div>
+                {% endif %}
+              </div>
+
+              <!-- Details -->
+              <div class="cart-details">
+                <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+                <p style="color: #666; font-size: 0.85rem; margin: 0;">{{ item.variant.title | unless: 'Default Title' }}</p>
+                
+                <a href="{{ item.url_to_remove }}" class="cart-remove">Remove</a>
+              </div>
+
+              <!-- Price & Qty simplified -->
+              <div class="cart-meta">
+                {{ item.final_line_price | money }}
+                <div style="font-size: 0.8rem; color: #888; margin-top: 5px;">Qty: {{ item.quantity }}</div>
+              </div>
+
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-subtotal">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          
+          <button type="submit" name="checkout" class="cart-checkout-button">
+            Proceed to Checkout
+          </button>
+
+          <!-- Confidence / Trust Block -->
+          <div class="cart-confidence">
+            <div class="confidence-item">
+               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+               Secure and encrypted checkout
+            </div>
+            <div class="confidence-item">
+               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+               Discreet packaging on all orders
+            </div>
+            <div class="confidence-item">
+               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+               18+ responsible wellness store
+            </div>
+          </div>
+        </div>
+
+      </form>
+    
+    {% else %}
+      <div style="text-align: center; padding: 60px 0;">
+        <p>Your cart is currently empty.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="cart-checkout-button" style="display: inline-block; width: auto; background: #333;">Continue Shopping</a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": []
+}
+{% endschema %}

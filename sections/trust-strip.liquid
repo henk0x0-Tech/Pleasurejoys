@@ -1,0 +1,116 @@
+{% comment %}
+  Trust Strip Section for Pleasurejoys
+  - 3 items: Discreet Packaging, Secure Payments, 18+ Responsible.
+  - Neutral, calm, trust-building icons and text.
+{% endcomment %}
+
+<!-- Styles loaded from theme.css, scoped to .trust-strip -->
+
+<div class="trust-strip">
+  <div class="page-width">
+    <div class="trust-strip-wrapper">
+      
+      <!-- ITEM 1 -->
+      <div class="trust-item">
+        <div class="trust-icon-container">
+          <!-- Icon: Box / Package -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+            <rect x="1" y="3" width="22" height="5"></rect>
+            <line x1="10" y1="12" x2="14" y2="12"></line>
+          </svg>
+        </div>
+        <h3 class="trust-headline">{{ section.settings.heading_1 }}</h3>
+        <p class="trust-subtext">{{ section.settings.text_1 }}</p>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="trust-item">
+        <div class="trust-icon-container">
+          <!-- Icon: Lock / Shield -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3 class="trust-headline">{{ section.settings.heading_2 }}</h3>
+        <p class="trust-subtext">{{ section.settings.text_2 }}</p>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="trust-item">
+        <div class="trust-icon-container">
+          <!-- Icon: 18+ / User Check / Heart Shield - Using simple user/heart combo or just specific text icon -->
+          <!-- Using a Heart Shield for "Care and Respect" vibe -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3 class="trust-headline">{{ section.settings.heading_3 }}</h3>
+        <p class="trust-subtext">{{ section.settings.text_3 }}</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Strip",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Item 1: Packaging"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Heading 1",
+      "default": "Discreet Packaging"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text 1",
+      "default": "Plain, privacy-first packaging for every order"
+    },
+    {
+      "type": "header",
+      "content": "Item 2: Payments"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading 2",
+      "default": "Secure Payments"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text 2",
+      "default": "Encrypted and trusted payment methods"
+    },
+    {
+      "type": "header",
+      "content": "Item 3: Age/Trust"
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Heading 3",
+      "default": "18+ Responsible Store"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text 3",
+      "default": "Designed for adults with care and respect"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Strip"
+    }
+  ]
+}
+{% endschema %}

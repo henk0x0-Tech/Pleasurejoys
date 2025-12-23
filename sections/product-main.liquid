@@ -1,0 +1,103 @@
+{% comment %}
+  Product Main Section for Pleasurejoys
+  - Focusing on Trust, Privacy, and Wellness.
+  - No explicit content.
+{% endcomment %}
+
+<!-- Styles loaded from theme.css, scoped to .product-template -->
+
+<div class="product-template">
+  <div class="page-width">
+    <div class="product-grid">
+      
+      <!-- LEFT: Gallery -->
+      <div class="product-gallery">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: product.title }}
+        {% else %}
+          <!-- Placeholder if no image -->
+          <div style="padding: 100px; color: #ccc;">No Image Available</div>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT: Info and Form -->
+      <div class="product-info">
+        
+        <!-- Top Section -->
+        <h1 class="product-title">{{ product.title }}</h1>
+        <p class="product-reassurance">Designed with comfort, care, and discretion in mind.</p>
+        
+        <div class="product-price">
+            {{ product.price | money }}
+        </div>
+
+        {% form 'product', product, class: 'product-form' %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <button type="submit" name="add" class="product-submit">
+            Add to Cart
+          </button>
+          
+          <div class="privacy-note">
+             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+             Discreet packaging · Secure checkout
+          </div>
+        {% endform %}
+
+        <!-- Middle Section: Benefits & Description -->
+        <div class="product-details">
+          <!-- Benefits (Simulated since we don't have metafields yet, using static structure for layout) -->
+          <ul class="product-benefits-list">
+             <li>Body-safe, premium silicone materials.</li>
+             <li>Ergonomically designed for natural comfort.</li>
+             <li>Whisper-quiet technology for complete privacy.</li>
+          </ul>
+
+          <div class="product-description-text">
+            {{ product.description }}
+          </div>
+
+          <div class="intimacy-block">
+            <h4>How it supports intimacy</h4>
+            <p>
+              This product is crafted to enhance connection and self-awareness, allowing you to explore your wellness journey with confidence and ease.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lower Section: Accordions -->
+        <div class="product-lower-section">
+          
+          <div class="accordion-item">
+            <div class="accordion-title">Shipping & Privacy</div>
+            <div class="accordion-content">
+              All orders arrive in plain, unbranded packaging. The sender is listed as "PJ Wellness" for your privacy.
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+             <div class="accordion-title">Returns & Support</div>
+             <div class="accordion-content">
+               Due to the intimate nature of these products, we do not accept returns on opened items. Support is available 24/7.
+             </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Layout",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Default Product"
+    }
+  ]
+}
+{% endschema %}

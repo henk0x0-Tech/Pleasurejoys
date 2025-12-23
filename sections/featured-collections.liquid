@@ -1,0 +1,117 @@
+{% comment %}
+  Featured Collections for Pleasurejoys
+  - 3 dynamic blocks linked to collections.
+  - Minimal cards with neutral styling.
+{% endcomment %}
+
+<!-- Styles loaded from theme.css, scoped to .featured-collections -->
+
+<div class="featured-collections">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <div class="fc-header">
+        <h2>{{ section.settings.title }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="fc-grid">
+      {% for block in section.blocks %}
+        {% assign collection = collections[block.settings.collection] %}
+        
+        <a href="{{ collection.url | default: '#' }}" class="fc-card" {{ block.shopify_attributes }}>
+          <!-- Background Image (Optional, very subtle if present) -->
+          {% if collection.image != blank %}
+            {{ collection.image | image_url: width: 600 | image_tag: class: 'fc-card-bg', loading: 'lazy' }}
+          {% endif %}
+          
+          <!-- Content -->
+          <h3>
+            {% if block.settings.title != blank %}
+              {{ block.settings.title }}
+            {% elsif collection.title != blank %}
+              {{ collection.title }}
+            {% else %}
+              Collection Title
+            {% endif %}
+          </h3>
+          
+          <p>
+            {% if block.settings.description != blank %}
+              {{ block.settings.description }}
+            {% else %}
+               Explore our curated selection.
+            {% endif %}
+          </p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "Shop by Category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title",
+          "info": "Leave blank to use collection title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Short supporting description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "For You",
+            "description": "Personal wellness and comfort"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "For Couples",
+            "description": "Designed for connection and shared moments"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Explore All",
+            "description": "Discover the full Pleasurejoys collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

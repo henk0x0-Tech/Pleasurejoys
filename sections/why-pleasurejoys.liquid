@@ -1,0 +1,100 @@
+{% comment %}
+  Why Pleasurejoys Section
+  - Brand values / Mission statement style.
+  - Minimal text blocks with clean typography.
+{% endcomment %}
+
+<!-- Styles loaded from theme.css, scoped to .why-section -->
+
+<div class="why-section">
+  <div class="page-width">
+    
+    <div class="why-header">
+      {% if section.settings.title != blank %}
+        <h2>{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p>{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="why-grid">
+      {% for block in section.blocks %}
+        <div class="why-item" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Why Pleasurejoys",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Why Pleasurejoys"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro Text",
+      "default": "Thoughtfully designed to support comfort, confidence, and connection."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit Headline",
+          "default": "Benefit Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Benefit Description",
+          "default": "Short description of this benefit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Pleasurejoys",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Comfort Comes First",
+            "text": "Designed with body-safe materials and a focus on everyday comfort."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Discreet by Design",
+            "text": "From browsing to delivery, your privacy is always respected."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Made for Real Connection",
+            "text": "Products created to support intimacy, trust, and shared moments."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

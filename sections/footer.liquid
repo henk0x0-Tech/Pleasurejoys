@@ -1,0 +1,178 @@
+{% comment %}
+  Footer Section for Pleasurejoys - Self Contained
+  Uses Inline CSS for immediate alignment stability.
+{% endcomment %}
+
+<!-- INLINE STYLES FOR STABILITY -->
+<style>
+  .pj-footer-section {
+    background-color: #F7F6F4; /* Matching brand system bg */
+    color: #3A3A3A;
+    padding: 60px 20px 40px 20px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    border-top: 1px solid #E5E5E5;
+  }
+
+  .pj-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default */
+    gap: 40px;
+  }
+
+  /* Desktop Grid */
+  @media (min-width: 769px) {
+    .pj-footer-inner {
+      grid-template-columns: repeat(3, 1fr); /* 3 Equal Columns */
+      gap: 30px;
+    }
+  }
+
+  .pj-footer-col h3,
+  .pj-footer-col h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    color: #1F2A36; /* Brand Primary */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .pj-footer-col p {
+    margin: 0 0 10px 0;
+    max-width: 300px;
+  }
+
+  .pj-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pj-footer-col li {
+    margin-bottom: 10px;
+  }
+
+  .pj-footer-col a {
+    text-decoration: none;
+    color: #3A3A3A;
+    transition: color 0.2s;
+  }
+
+  .pj-footer-col a:hover {
+    color: #1F2A36;
+    text-decoration: underline;
+  }
+
+  .pj-footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #E5E5E5;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+  }
+
+  .pj-footer-bottom p {
+    margin: 5px 0;
+  }
+</style>
+
+<footer class="pj-footer-section">
+  <div class="pj-footer-inner">
+
+    <!-- Column 1: Brand -->
+    <div class="pj-footer-col">
+      <h3>{{ section.settings.brand_heading }}</h3>
+      <p>{{ section.settings.brand_description }}</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="pj-footer-col">
+      <h4>{{ section.settings.menu_1_heading }}</h4>
+      <ul>
+        {% for link in linklists[section.settings.menu_1].links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% else %}
+          <li><a href="/collections/all">Shop</a></li>
+          <li><a href="/collections">Collections</a></li>
+          <li><a href="/pages/about">About</a></li>
+          <li><a href="/pages/support">Support</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Column 3: Legal -->
+    <div class="pj-footer-col">
+      <h4>{{ section.settings.menu_2_heading }}</h4>
+      <ul>
+        {% for link in linklists[section.settings.menu_2].links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% else %}
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/policies/refund-policy">Refund Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+          <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+          <li><a href="/pages/18-plus-disclaimer">18+ Disclaimer</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="pj-footer-bottom">
+    <p>{{ section.settings.disclaimer_text }}</p>
+    <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer (Inline)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_heading",
+      "label": "Brand Heading",
+      "default": "Pleasurejoys"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "Discreet, thoughtful intimacy and wellness for adults."
+    },
+    {
+      "type": "text",
+      "id": "menu_1_heading",
+      "label": "Menu 1 Heading",
+      "default": "Quick Links"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Quick Links Menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "Menu 2 Heading",
+      "default": "Legal & Policy"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Legal Menu"
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Disclaimer Text",
+      "default": "This store is intended for adults aged 18 and above. All products are designed and sold responsibly with respect and discretion."
+    }
+  ]
+}
+{% endschema %}
