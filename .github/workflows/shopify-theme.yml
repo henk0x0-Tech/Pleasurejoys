@@ -1,0 +1,21 @@
+name: Deploy to Shopify Theme
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy Theme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Deploy to Shopify
+        uses: Shopify/theme-deploy-action@v1
+        with:
+          store: ${{ secrets.SHOPIFY_STORE }}
+          password: ${{ secrets.SHOPIFY_PASSWORD }}
+          theme_id: ${{ secrets.SHOPIFY_THEME_ID }}
